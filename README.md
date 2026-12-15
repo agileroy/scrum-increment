@@ -42,6 +42,10 @@ Le moteur est déterministe : deux parties jouées de la même façon donnent le
 
 Le VPN de l'entreprise (proxy Zscaler) bloque GitHub Pages : jouer hors VPN.
 
+## Tuto vidéo
+
+Un tuto de 1 min 35 (bouton « Voir le tuto vidéo » sur l'accueil) montre une partie seule de bout en bout : la manche en chef de projet (cahier des charges, COPIL, demandes de changement, arbitrage), la manche en Product Owner (Product Backlog, Sprint Review, retours clients), le débrief, puis le principe d'une partie animée en formation. Fichiers : `site/video/tuto.mp4`, aperçu `.jpg`, sous-titres `.vtt` ; composant `site/js/tuto-video.js` (rien n'est chargé avant le clic).
+
 ## Architecture
 
 Site statique (HTML/CSS/JavaScript, sans build) publié sur GitHub Pages, ni CDN ni traceur. L'habillage est celui d'une boulangerie de quartier : en-tête en devanture (enseigne et store rayé), thème clair « comptoir » et thème sombre « ardoise », polices Bricolage Grotesque et Caveat (licence OFL) hébergées avec le site dans `site/fonts/`. Seul le mode collectif utilise un service tiers : Firebase Realtime Database (connexion anonyme), dans un projet Firebase propre au jeu ; le jeu seul ne charge rien d'externe.
