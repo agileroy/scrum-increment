@@ -19,7 +19,8 @@ test('Polices hébergées avec le site, avec leur licence', () => {
 
 test('Accueil : aucune feuille de style, police ni script servis par un tiers', () => {
   const html = read('index.html');
-  for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) assert.ok(!/^(https?:)?\/\//.test(m[1]), m[1]);
+  // Les liens de navigation (<a href>) peuvent pointer ailleurs ; les ressources chargées, non.
+  for (const m of html.matchAll(/<(?:link|script|img|source)\b[^>]*(?:href|src)="([^"]+)"/g)) assert.ok(!/^(https?:)?\/\//.test(m[1]), m[1]);
   assert.ok(!/@import/.test(read('app.css')));
 });
 
